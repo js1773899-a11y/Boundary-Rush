@@ -1288,79 +1288,8 @@
   animate();
 })();
 </script>
- <!-- MUSIC: paste this whole block just above </body> -->
-<script>
-(() => {
-  // To use your own song, put it next to the game and write its name here, e.g. 'song.mp3'
-  const SONG_FILE = 'song.mp3';
 
-  const btn = document.createElement('button');
-  btn.style.cssText = 'position:fixed;right:16px;bottom:72px;z-index:30;padding:10px 16px;' +
-    'border-radius:99px;border:1px solid #fff4;background:#0f172ad9;color:#fff;font-weight:700';
-  btn.textContent = 'Music: on';
-  document.body.appendChild(btn);
-
-  const song = SONG_FILE ? new Audio(SONG_FILE) : null;
-  if (song) { song.loop = true; song.volume = 0.35; }
-
-  // Built-in tune (0 = rest)
-  const melody = [523,0,659,784, 880,784,659,0, 587,0,659,784, 659,587,523,0];
-  const bass   = [131,131,175,196];
-  let ctx, timer, step = 0, nextTime = 0, on = true;
-
-  function note(freq, time, length, type, volume) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type;
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(volume, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + length);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(time);
-    osc.stop(time + length);
-  }
-
-  function schedule() {
-    while (nextTime < ctx.currentTime + 0.2) {
-      const i = step % melody.length;
-      if (melody[i]) note(melody[i], nextTime, 0.2, 'triangle', 0.07);
-      if (i % 2 === 0) note(bass[Math.floor(i / 4)], nextTime, 0.25, 'sine', 0.12);
-      nextTime += 0.22;
-      step++;
-    }
-  }
-
-  function start() {
-    if (!on) return;
-    if (song) { song.play().catch(() => {}); return; }
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    ctx.resume();
-    if (!timer) {
-      nextTime = ctx.currentTime + 0.05;
-      timer = setInterval(schedule, 50);
-    }
-  }
-
-  function stop() {
-    if (song) song.pause();
-    clearInterval(timer);
-    timer = null;
-  }
-
-  // Browsers only allow sound after a tap or key press
-  document.getElementById('play-btn').addEventListener('click', start);
-  window.addEventListener('keydown', start, { once: true });
-
-  btn.addEventListener('pointerdown', e => e.stopPropagation()); // don't swing the bat
-  btn.addEventListener('click', () => {
-    on = !on;
-    btn.textContent = on ? 'Music: on' : 'Music: off';
-    on ? start() : stop();
-    btn.blur(); // keeps Space for batting
-  });
-})();
-</script>
-<!-- MUSIC: paste this whole block just above </body> -->
+<!-- MUSIC -->
 <script>
 (() => {
   // Put your MP3 next to the game and use its exact name here
@@ -1375,7 +1304,6 @@
   window.addEventListener('keydown', start, { once: true });
 })();
 </script>
-
 
 </body>
 </html>
