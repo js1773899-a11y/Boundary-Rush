@@ -1360,41 +1360,22 @@
   });
 })();
 </script>
-
 <!-- MUSIC: paste this whole block just above </body> -->
 <script>
 (() => {
   // Put your MP3 next to the game and use its exact name here
-  const SONG_FILE = 'song.mp3';
-
-  const song = new Audio(SONG_FILE);
+  const song = new Audio('song.mp3');
   song.loop = true;
   song.volume = 0.35;
-  let on = true;
 
-  const btn = document.createElement('button');
-  btn.style.cssText = 'position:fixed;right:16px;bottom:72px;z-index:30;padding:10px 16px;' +
-    'border-radius:99px;border:1px solid #fff4;background:#0f172ad9;color:#fff;font-weight:700';
-  btn.textContent = 'Music: on';
-  document.body.appendChild(btn);
-
-  function start() {
-    if (on) song.play().catch(() => {});
-  }
+  const start = () => song.play().catch(() => {});
 
   // Browsers only allow sound after a tap or key press
   document.getElementById('play-btn').addEventListener('click', start);
   window.addEventListener('keydown', start, { once: true });
-
-  btn.addEventListener('pointerdown', e => e.stopPropagation()); // don't swing the bat
-  btn.addEventListener('click', () => {
-    on = !on;
-    btn.textContent = on ? 'Music: on' : 'Music: off';
-    on ? start() : song.pause();
-    btn.blur(); // keeps Space for batting
-  });
 })();
 </script>
+
 
 </body>
 </html>
