@@ -805,5 +805,21 @@ canvas { display:block; }
   })();
 })();
 </script>
+  <!-- MUSIC: paste this whole block just above </body> -->
+<script>
+(() => {
+  // Put your MP3 next to the game and use its exact name here
+  const song = new Audio('song.mp3');
+  song.loop = true;
+  song.volume = 0.35;
+
+  const start = () => song.play().catch(() => {});
+
+  // Browsers only allow sound after a tap or key press
+  document.getElementById('play-btn').addEventListener('click', start);
+  window.addEventListener('keydown', start, { once: true });
+})();
+</script>
+
 </body>
 </html>
